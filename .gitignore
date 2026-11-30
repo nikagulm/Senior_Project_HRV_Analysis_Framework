@@ -7,5 +7,9 @@ cat > .gitignore << 'EOF'
 hrv
 parserTest
 test
-output
-EOF
+tests/runTests
+.venv/
+results/
+output/
+.DS_Store
+hrv
