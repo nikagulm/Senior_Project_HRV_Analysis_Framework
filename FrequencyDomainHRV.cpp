@@ -1,5 +1,9 @@
+//FrequencyDomainHRV.cpp
+//resamples the NN series at 4 Hz, splits it into 5-minute segments, removes the trend and applies a Hann window
+//sums the power in the VLF, LF and HF bands and averages them over the segments
 #include "FrequencyDomainHRV.h"
 #include "Interpolator.h"
+#include <cmath>
 using namespace std;
 
 FrequencyDomainHRV::FrequencyDomainHRV(SpectrumEstimator* estimator) {
@@ -8,7 +12,6 @@ FrequencyDomainHRV::FrequencyDomainHRV(SpectrumEstimator* estimator) {
 
 FrequencyDomainResult FrequencyDomainHRV::calculate(const vector<double>& nnTimes, const vector<double>& nn) {
     FrequencyDomainResult result = {0.0, 0.0, 0.0, 0.0, 0};
-
     vector<double> nnMs;
     for (double x : nn) {
         nnMs.push_back(x * 1000.0); //NN in ms

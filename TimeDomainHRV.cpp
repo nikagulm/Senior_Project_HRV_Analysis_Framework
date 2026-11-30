@@ -1,3 +1,6 @@
+//TimeDomainHRV.cpp
+//calculates mean NN, SDNN (standard deviation), RMSSD (root mean square of successive differences)
+//and pNN50 (percentage of successive differences larger than 50 ms) from the NN intervals
 #include "TimeDomainHRV.h"
 #include <cmath>
 using namespace std;

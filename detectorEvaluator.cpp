@@ -1,3 +1,6 @@
+//detectorEvaluator.cpp
+//matches each detected beat to the closest unmatched reference beat within 150 ms (54 samples)
+//beats in the first 5 minutes are not counted (ANSI/AAMI EC57), runs in linear time
 #include "detectorEvaluator.h"
 #include <cmath>
 using namespace std;
@@ -17,7 +20,7 @@ EvaluationResult DetectorEvaluator::evaluate(
     for (int detected : detectedPeaks) {
         int bestMatch = -1;
         int smallestDifference = toleranceSamples + 1;
-            //skip annotations that are already matched or too far behind this beat
+        //skip annotations that are already matched or too far behind this beat
         while (first < annotations.size() && (matchedAnnotations[first] || annotations[first] < detected - toleranceSamples)) {
             first++;
         }

@@ -1,3 +1,6 @@
+//SpectrumEstimator.h
+//abstract base class for the spectrum estimators (FFTEstimator and GoertzelEstimator)
+//lets FrequencyDomainHRV use either one through the same interface
 #ifndef SPECTRUMESTIMATOR_H
 #define SPECTRUMESTIMATOR_H
 #include <vector>

@@ -1,3 +1,5 @@
+//Timer.h
+//simple timer used to measure the execution time of the detectors and the spectrum estimators
 #ifndef TIMER_H
 #define TIMER_H
 #include <chrono>

@@ -1,3 +1,6 @@
+//RRIntervalProcessor.cpp
+//RR interval = distance between two R-peaks divided by the sampling rate
+//keeps NN intervals between 0.3 and 2.0 s that change by at most 20% from the previous one
 #include "RRIntervalProcessor.h"
 #include <cmath>
 using namespace std;

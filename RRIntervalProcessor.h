@@ -1,3 +1,5 @@
+//RRIntervalProcessor.h
+//declares RRIntervalProcessor, which turns R-peak positions into RR and NN intervals
 #ifndef RRINTERVALPROCESSOR_H
 #define RRINTERVALPROCESSOR_H
 #include <vector>

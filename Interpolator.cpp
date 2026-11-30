@@ -1,3 +1,6 @@
+//Interpolator.cpp
+//resamples the irregular NN series at 4 Hz with a natural cubic spline (solved with the Thomas algorithm)
+//removes the mean and the linear trend before the spectrum is calculated
 #include "Interpolator.h"
 using namespace std;
 

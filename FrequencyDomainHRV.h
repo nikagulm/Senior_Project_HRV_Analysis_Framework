@@ -1,3 +1,6 @@
+//FrequencyDomainHRV.h
+//declares FrequencyDomainHRV, which calculates VLF, LF, HF and LF/HF
+//works with any SpectrumEstimator (FFT or Goertzel)
 #ifndef FREQUENCYDOMAINHRV_H
 #define FREQUENCYDOMAINHRV_H
 #include <vector>

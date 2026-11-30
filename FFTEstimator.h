@@ -1,3 +1,5 @@
+//FFTEstimator.h
+//declares FFTEstimator, a SpectrumEstimator that gets the power spectrum with the FFT
 #ifndef FFTESTIMATOR_H
 #define FFTESTIMATOR_H
 #include "SpectrumEstimator.h"

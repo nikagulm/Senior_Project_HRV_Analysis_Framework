@@ -1,3 +1,6 @@
+//detectorEvaluator.h
+//declares DetectorEvaluator, which compares detected R-peaks with the reference annotations
+//counts TP, FP and FN and calculates sensitivity (Se) and positive predictive value (PPV)
 #ifndef DETECTOREVALUATOR_H
 #define DETECTOREVALUATOR_H
 

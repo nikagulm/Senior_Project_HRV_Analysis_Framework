@@ -1,3 +1,5 @@
+//FFTEstimator.cpp
+//zero-pads each 5-minute segment to 2048 samples and calculates the power at all frequencies with the FFT
 #include "FFTEstimator.h"
 #include "fft.h"
 #include <cmath>

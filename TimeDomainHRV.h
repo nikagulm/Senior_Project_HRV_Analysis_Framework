@@ -1,3 +1,5 @@
+//TimeDomainHRV.h
+//declares TimeDomainHRV, which calculates mean NN, SDNN, RMSSD and pNN50
 #ifndef TIMEDOMAINHRV_H
 #define TIMEDOMAINHRV_H
 #include <vector>

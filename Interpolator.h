@@ -1,3 +1,5 @@
+//Interpolator.h
+//declares Interpolator, which resamples the irregular NN series to an evenly spaced 4 Hz series
 #ifndef INTERPOLATOR_H
 #define INTERPOLATOR_H
 #include <vector>
