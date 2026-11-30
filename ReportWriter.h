@@ -1,3 +1,5 @@
+//ReportWriter.h
+//declares ReportWriter, which prints the result tables and writes the results file
 #ifndef REPORTWRITER_H
 #define REPORTWRITER_H
 #include <string>
