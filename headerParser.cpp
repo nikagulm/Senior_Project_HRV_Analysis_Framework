@@ -1,7 +1,11 @@
+//headerParser.cpp
+//reads the .hea header file of a PhysioNet record
+//gets the sampling rate, number of samples and the format, gain and baseline of each channel
 #include "headerParser.h"
 #include <fstream>
 #include <iostream>
 #include <sstream>
+#include <cctype>
 using namespace std;
 
 void HeaderParser::parse(const string& fileName) {
@@ -15,40 +19,48 @@ void HeaderParser::parse(const string& fileName) {
     getline(file, firstLine);
 
     istringstream lineStream(firstLine);
-    lineStream >> recordName
-               >> numberOfSignals
-               >> samplingRate
-               >> numberOfSamples;
-
-    cout << "Record name: " << recordName << endl;
-    cout << "Number of signals: " << numberOfSignals << endl;
-    cout << "Sampling rate: " << samplingRate << endl;
-    cout << "Number of samples: " << numberOfSamples << endl;
-
+    lineStream >> recordName >> numberOfSignals >> samplingRate >> numberOfSamples;
+    
     string signalLine;
     for (int i = 0; i < numberOfSignals; i++) {
         getline(file, signalLine);
         istringstream signalStream(signalLine);
 
         string dataFileName;
-        int format, gain, adcResolution, adcZero, initialValue, checksum, blockSize;
+        string gainText; 
+        int format = 0, 
+        adcResolution = 0, 
+        adcZero = 0, 
+        initialValue = 0, 
+        checksum = 0, 
+        blockSize = 0;
         string signalName;
 
         //extract value from each signal line
         signalStream >> dataFileName
-                    >> format
-                    >> gain
-                    >> adcResolution
-                    >> adcZero
-                    >> initialValue
-                    >> checksum
-                    >> blockSize
-                    >> signalName;
-        
+        >> format
+        >> gainText
+        >> adcResolution
+        >> adcZero
+        >> initialValue
+        >> checksum
+        >> blockSize
+        >> signalName;
+        if (gainText.empty() || !isdigit(gainText[0])) {
+            continue;
+        }
+        int gain = stoi(gainText);
+        int baseline = adcZero; //without brackets the baseline is the ADC zero
+        size_t open = gainText.find('(');
+        if (open != string::npos) {
+        baseline = stoi(gainText.substr(open + 1));
+        }
+
         SignalInfo info;
         info.dataFileName = dataFileName;
         info.format = format;
         info.gain = gain;
+        info.baseline = baseline; 
         info.adcResolution = adcResolution;
         info.adcZero = adcZero;
         info.initialValue = initialValue;
@@ -57,20 +69,7 @@ void HeaderParser::parse(const string& fileName) {
         info.signalName = signalName;
 
         signals.push_back(info);
-        cout << "Data file: " << dataFileName << endl;
-        cout << "Format: " << format << endl;
-        cout << "Gain: " << gain << endl;
-        cout << "ADC resolution: " << adcResolution << endl;
-        cout << "ADC zero: " << adcZero << endl;
-        cout << "Initial value: " << initialValue << endl;
-        cout << "Checksum: " << checksum << endl;
-        cout << "Block size: " << blockSize << endl;
-        cout << "Signal name: " << signalName << endl;    
-        cout << "Signal line " << i + 1 << ": " << signalLine << endl;
     }
-    cout << "Stored signals: " << signals.size() << endl;
-
-    //file.close();
 }
 
 string HeaderParser::getRecordName() const {

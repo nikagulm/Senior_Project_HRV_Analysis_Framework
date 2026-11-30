@@ -1,9 +1,10 @@
+//annotationParser.cpp
+//reads the .atr annotation file of a PhysioNet record
+//decodes each annotation and keeps the positions of the real heartbeats
 #include "annotationParser.h"
 #include <fstream>
 #include <iostream>
-
 using namespace std;
-
 
 //checks whether the annotation type represents an actual heartbeat
 bool isBeatAnnotation(int type) {
@@ -32,8 +33,7 @@ bool isBeatAnnotation(int type) {
     }
 }
 
-
-//reads reference heartbeat annotations from a PhysioNet .atr file.
+//reads reference heartbeat annotations from a PhysioNet .atr file
 vector<int> AnnotationParser::parse(const string& fileName) {
     ifstream file(fileName, ios::binary);
 
@@ -68,9 +68,7 @@ vector<int> AnnotationParser::parse(const string& fileName) {
             break;
         }
         // NUM, SUB and CHN contain metadata rather than beat positions
-        if (annotationType == 60 ||
-            annotationType == 61 ||
-            annotationType == 62) {
+        if (annotationType == 60 || annotationType == 61 || annotationType == 62) {
             continue;
         }
         // AUX is followed by additional information
@@ -85,7 +83,6 @@ vector<int> AnnotationParser::parse(const string& fileName) {
             continue;
         }
 
-
         // Convert the relative time to an absolute sample position
         currentSample += timeDifference;
         // Keep only actual heartbeat annotations
@@ -93,6 +90,5 @@ vector<int> AnnotationParser::parse(const string& fileName) {
             annotations.push_back(currentSample);
         }
     }
-
     return annotations;
 }
