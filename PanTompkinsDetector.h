@@ -1,3 +1,6 @@
+//PanTompkinsDetector.h
+//declares the Pan-Tompkins QRS detector 
+//band-pass filter, derivative, squaring and integration, then adaptive thresholds with search-back
 #ifndef PANTOMPKINSDETECTOR_H
 #define PANTOMPKINSDETECTOR_H
 #include <vector>

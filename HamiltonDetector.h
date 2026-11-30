@@ -1,3 +1,5 @@
+//HamiltonDetector.h
+//declares HamiltonDetector, the Hamilton QRS detector
 #ifndef HAMILTONDETECTOR_H
 #define HAMILTONDETECTOR_H
 #include <vector>

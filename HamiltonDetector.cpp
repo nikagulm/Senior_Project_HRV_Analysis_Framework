@@ -1,3 +1,6 @@
+//HamiltonDetector.cpp
+//implements the Hamilton QRS detector: band-pass filter, absolute derivative and 80 ms integration
+//thresholds come from the median of the last 8 QRS and noise peaks, with search-back after 1.5 RR
 #include "HamiltonDetector.h"
 #include <algorithm>
 #include <cmath>

@@ -1,3 +1,6 @@
+//PanTompkinsDetector.cpp
+//implements the Pan-Tompkins QRS detector
+//band-pass filter, derivative, squaring and integration, then adaptive thresholds with search-back
 #include "PanTompkinsDetector.h"
 #include <algorithm>
 #include <cmath>
@@ -91,14 +94,12 @@ double PanTompkinsDetector::sampleAt(const vector<double>& v, int i) {
 
 
 
-/* low-pass filter from the paper (cutoff about 11 Hz, gain 36, delay 5 samples):
+/* low-pass filter (cutoff about 11 Hz, gain 36, delay 5 samples)
    y(n) = 2y(n-1) - y(n-2) + x(n) - 2x(n-6) + x(n-12) */
 vector<double> PanTompkinsDetector::lowPassFilter(const vector<double>& x) {
     vector<double> y(x.size(), 0.0);
-
     for (int n = 0; n < x.size(); n++) {
-        y[n] = 2 * sampleAt(y, n - 1) - sampleAt(y, n - 2)
-             + x[n] - 2 * sampleAt(x, n - 6) + sampleAt(x, n - 12);
+        y[n] = 2 * sampleAt(y, n - 1) - sampleAt(y, n - 2) + x[n] - 2 * sampleAt(x, n - 6) + sampleAt(x, n - 12);
     }
 
     return y;
@@ -113,12 +114,10 @@ vector<double> PanTompkinsDetector::lowPassFilter(const vector<double>& x) {
 vector<double> PanTompkinsDetector::highPassFilter(const vector<double>& x) {
     vector<double> sum(x.size(), 0.0);
     vector<double> y(x.size(), 0.0);
-
     for (int n = 0; n < x.size(); n++) {
         sum[n] = sampleAt(sum, n - 1) + x[n] - sampleAt(x, n - 32);
         y[n] = 32 * sampleAt(x, n - 16) - sum[n];
     }
-
     return y;
 }
 
@@ -129,27 +128,20 @@ vector<double> PanTompkinsDetector::highPassFilter(const vector<double>& x) {
 vector<double> PanTompkinsDetector::derivative(const vector<double>& x) {
     vector<double> y(x.size(), 0.0);
     double T = 1.0 / processingRate;
-
     for (int n = 0; n < x.size(); n++) {
         y[n] = (2 * x[n] + sampleAt(x, n - 1) - sampleAt(x, n - 3) - 2 * sampleAt(x, n - 4)) / (8 * T);
     }
-
     return y;
 }
 
-
-
-/* squares every value so all values are positive and large slopes stand out */
+//squares every value so all values are positive and large slopes stand out 
 vector<double> PanTompkinsDetector::squareSignal(const vector<double>& x) {
     vector<double> y(x.size());
-
     for (int n = 0; n < x.size(); n++) {
         y[n] = x[n] * x[n];
     }
-
     return y;
 }
-
 
 
 /* moving-window integration with a 150 ms window (30 samples at 200 Hz):
@@ -166,19 +158,15 @@ vector<double> PanTompkinsDetector::movingWindowIntegration(const vector<double>
         if (n >= windowSize) {
             sum -= x[n - windowSize];
         }
-
         y[n] = sum / windowSize;
     }
-
     return y; //integrated signal
 }
 
 
 
 
-//   -- DECISION RULES 
-
-
+//   -- DECISION RULES --
 /* goes through all peaks of the integrated signal and decides
    whether each one is a QRS complex or noise.
    returns QRS positions in the band-passed signal. */
@@ -554,6 +542,5 @@ int PanTompkinsDetector::findRPeak(const vector<double>& signal, int approximate
             rPeak = i;
         }
     }
-
     return rPeak;
 }

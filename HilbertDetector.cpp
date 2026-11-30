@@ -1,3 +1,6 @@
+//HilbertDetector.cpp
+//8-20 Hz band-pass filter and derivative, then the Hilbert transform turns each R-peak into a peak
+//a separate threshold for every 1024-sample block, using its maximum and RMS value
 #include "HilbertDetector.h"
 #include "fft.h"
 #include <algorithm>

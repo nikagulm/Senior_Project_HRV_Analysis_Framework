@@ -1,3 +1,6 @@
+//PanTompkinsAblation.h
+//declares PanTompkinsAblation, a Pan-Tompkins detector with one stage replaced
+//inherits from PanTompkinsDetector and overrides only the stage chosen by AblationVariant
 #ifndef PANTOMPKINSABLATION_H
 #define PANTOMPKINSABLATION_H
 
@@ -8,7 +11,6 @@
 class PanTompkinsAblation : public PanTompkinsDetector {
 public:
     PanTompkinsAblation(int samplingRate, AblationVariant variant);
-
     std::vector<int> detect(const std::vector<double>& ecgSignal) override;
 
 protected:

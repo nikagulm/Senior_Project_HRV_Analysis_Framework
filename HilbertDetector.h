@@ -1,8 +1,9 @@
+//HilbertDetector.h
+//declares HilbertDetector, the R-peak detector based on the Hilbert transform
 #ifndef HILBERTDETECTOR_H
 #define HILBERTDETECTOR_H
 #include <vector>
 #include "RPeakDetector.h"
-
 
 
 class HilbertDetector : public RPeakDetector {

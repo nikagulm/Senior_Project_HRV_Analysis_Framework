@@ -1,3 +1,6 @@
+//HamiltonAblation.h
+//declares HamiltonAblation, a Hamilton detector with one stage replaced
+//inherits from HamiltonDetector and overrides only the stage chosen by AblationVariant
 #ifndef HAMILTONABLATION_H
 #define HAMILTONABLATION_H
 #include "../HamiltonDetector.h"
@@ -7,7 +10,6 @@
 class HamiltonAblation : public HamiltonDetector {
 public:
     HamiltonAblation(int samplingRate, AblationVariant variant);
-
     std::vector<int> detect(const std::vector<double>& ecgSignal) override;
 
 protected:

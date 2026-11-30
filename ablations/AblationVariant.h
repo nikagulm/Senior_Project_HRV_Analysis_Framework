@@ -1,3 +1,6 @@
+//AblationVariant.h
+//lists the three ablation variants: FixedThreshold, NoSearchBack and MovingAverage
+//each variant replaces exactly one stage of Pan-Tompkins or Hamilton
 #ifndef ABLATIONVARIANT_H
 #define ABLATIONVARIANT_H
 

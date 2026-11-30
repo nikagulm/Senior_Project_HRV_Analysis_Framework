@@ -1,3 +1,7 @@
+//PanTompkinsAblation.cpp
+//fixed threshold: signal and noise levels stop updating after the learning phase
+//no search-back: missed beats are never recovered
+//moving average: a moving average replaces the band-pass filter
 #include "PanTompkinsAblation.h"
 using namespace std;
 
@@ -9,7 +13,6 @@ PanTompkinsAblation::PanTompkinsAblation(int samplingRate, AblationVariant varia
         highPassDelay = 0;
     }
 }
-
 
 
 vector<int> PanTompkinsAblation::detect(const vector<double>& ecgSignal) {
