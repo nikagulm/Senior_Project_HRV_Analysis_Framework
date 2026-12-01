@@ -6,8 +6,8 @@
       "type": "lldb",
       "request": "launch",
       "args": [],
-      "cwd": "/Users/nikagulmamadova/Desktop/Senior_Project_HRV_Analysis_Framework",
-      "program": "/Users/nikagulmamadova/Desktop/Senior_Project_HRV_Analysis_Framework/build/Debug/outDebug"
+      "cwd": "/Users/nikagulmamadova/Desktop/Gulmamadova-DT",
+      "program": "/Users/nikagulmamadova/Desktop/Gulmamadova-DT/build/Debug/outDebug"
     }
   ]
 }
