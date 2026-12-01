@@ -19,20 +19,29 @@ The program uses the 48 records of the MIT-BIH Arrhythmia Database and records 1
 - https://physionet.org/content/mitdb/1.0.0/
 - https://physionet.org/content/nstdb/1.0.0/
 
-The .hea, .dat and .atr file of every record go into the folder records_physionet.
+Create a folder called records_physionet inside the project folder and put the .hea, .dat and .atr file of every record in it. Without these files the program has no records to analyse.
 
 ## Build and run
 
+Open a terminal in the project folder, then compile and run:
+
 ```
+cd path/to/the/project/folder
 clang++ -std=c++17 -O2 -o hrv *.cpp ablations/*.cpp
 ./hrv
 ```
 
-The run takes about 80 seconds minutes (as of latest run). The terminal shows detailed tables for five example records, a summary table for all records and the FFT vs Goertzel times. The results are saved in the folder results.
+The run takes about 80 seconds. The terminal shows detailed tables for five example records, a summary table for all records and the FFT vs Goertzel times. The results are saved in the folder results.
 
 ## Plots
 
-After running the program once:
+Install the Python packages once:
+
+```
+pip3 install pandas numpy matplotlib
+```
+
+After running the program once, start the plots from the project folder:
 
 ```
 python3 plots/plot_results.py
