@@ -184,8 +184,8 @@ def on_record(label):
 
 def step_record(direction):
     current = state["record"]
-    i = SHOWN.index(current) + direction if current in SHOWN else 0
-    on_record(SHOWN[i % len(SHOWN)])
+    i = records.index(current) + direction if current in records else 0
+    on_record(records[i % len(records)])
 
 
 def on_show(label):
@@ -321,7 +321,15 @@ if os.path.exists(timing):
     ax.set_xlabel("number of frequencies needed")
     ax.set_ylabel("time per 5-minute segment (ms)")
     ax.set_title("FFT vs Goertzel on one 5-minute HRV segment", fontsize=11)
-    ax.grid(True, which="both", alpha=0.3)
+    ax.set_xticks(t.frequencies)
+    ax.set_xticklabels([str(v) for v in t.frequencies])
+    low = min(t.fft_ms.min(), t.goertzel_ms.min())
+    high = max(t.fft_ms.max(), t.goertzel_ms.max())
+    yticks = [v for v in [0.001, 0.002, 0.005, 0.01, 0.02, 0.05, 0.1, 0.2, 0.5, 1, 2, 5] if low <= v <= high]
+    ax.set_yticks(yticks)
+    ax.set_yticklabels([f"{v:g}" for v in yticks])
+    ax.minorticks_off()
+    ax.grid(True, alpha=0.3)
     ax.legend(fontsize=9)
     fig4.tight_layout()
     if save:
